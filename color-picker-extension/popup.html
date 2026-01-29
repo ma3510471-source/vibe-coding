@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Color Picker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Vibe Picker</h1>
+    </header>
+
+    <main>
+      <div class="picker-section">
+        <button id="pick-btn" class="pick-btn">
+          <span class="btn-content">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.4 7.34L16.66 4.6C16.53 4.47 16.355 4.4 16.17 4.4C15.98 4.4 15.805 4.47 15.68 4.6L14.7 5.58L10.285 10H10C9.445 10.005 9.005 10.445 9 11V14L6.96 16.04L2 21H2.035L7 16.035V14.995C7.005 14.44 7.445 14 8 14H8.285L12.7 9.58L17.47 14.35C17.6 14.48 17.775 14.555 17.96 14.555C18.145 14.555 18.32 14.48 18.45 14.35L19.4 13.4C19.66 13.13 19.66 12.7 19.4 12.42L16.17 9.2L19.4 5.96C19.665 5.695 19.665 5.265 19.4 5ZM14.17 7.2L16.8 9.83L13.7 12.93L11.07 10.3L14.17 7.2" fill="currentColor"/>
+            </svg>
+            Pick Color
+          </span>
+        </button>
+      </div>
+
+      <div class="result-section hidden" id="result-section">
+        <div class="color-preview" id="color-preview"></div>
+        <div class="color-values">
+          <div class="value-row">
+            <span class="label">HEX</span>
+            <span class="value" id="hex-value">#FFFFFF</span>
+            <button class="copy-btn" data-target="hex-value">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <div class="value-row">
+            <span class="label">RGB</span>
+            <span class="value" id="rgb-value">rgb(255, 255, 255)</span>
+            <button class="copy-btn" data-target="rgb-value">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <h2>Recent Colors</h2>
+        <div class="history-grid" id="history-grid">
+          <!-- Recent colors will be injected here -->
+        </div>
+      </div>
+    </main>
+
+    <div id="toast" class="toast">Copied!</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
